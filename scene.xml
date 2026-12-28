@@ -1,0 +1,100 @@
+<mujoco model="robstride06_openqdd_twin">
+  <compiler angle="radian"/>
+
+  <option integrator="implicitfast" cone="elliptic"/>
+
+  <visual>
+    <global azimuth="142" elevation="-18"/>
+    <headlight ambient="0.32 0.32 0.35" diffuse="0.65 0.65 0.68" specular="0.25 0.25 0.25"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" colorspace="auto" builtin="gradient" rgb1="0.18 0.24 0.34" rgb2="0.05 0.07 0.11" width="512" height="3072"/>
+    <texture type="2d" colorspace="auto" name="bench_grid" builtin="checker" mark="edge" rgb1="0.18 0.21 0.25" rgb2="0.14 0.16 0.2" markrgb="0.35 0.4 0.48" width="300" height="300"/>
+    <material name="bench_floor" texture="bench_grid" texrepeat="8 8" texuniform="true" reflectance="0.12"/>
+    <mesh name="sun_gear" content_type="model/stl" file="assets/sun_gear.stl"/>
+    <mesh name="planet_gear" content_type="model/stl" file="assets/planet_gear.stl"/>
+    <mesh name="ring_gear" content_type="model/stl" file="assets/ring_gear.stl"/>
+    <mesh name="bldc_casing" content_type="model/stl" file="assets/bldc_casing.stl"/>
+    <mesh name="bearing_casing" content_type="model/stl" file="assets/bearing_casing.stl"/>
+    <mesh name="gearbox_cover" content_type="model/stl" file="assets/gearbox_cover.stl"/>
+    <mesh name="carrier_bottom" content_type="model/stl" file="assets/carrier_bottom.stl"/>
+    <mesh name="carrier_bcover" content_type="model/stl" file="assets/carrier_bcover.stl"/>
+    <mesh name="carrier_top" content_type="model/stl" file="assets/carrier_top.stl"/>
+    <mesh name="magnet_holder" content_type="model/stl" file="assets/magnet_holder.stl"/>
+    <mesh name="driver_cover" content_type="model/stl" file="assets/driver_cover.stl"/>
+    <mesh name="output_mount" content_type="model/stl" file="assets/output_mount.stl"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" material="bench_floor"/>
+    <site name="hub_center_site" size="0.008" pos="0 0.056 0.38" rgba="0.2 0.9 0.4 0.8"/>
+    <light pos="0.6 -0.8 1.2" dir="-0.371391 0.557086 -0.742781" type="directional"/>
+    <light pos="-0.5 0.7 0.9" dir="0.421637 -0.527046 -0.737865" diffuse="0.4 0.45 0.5" type="directional"/>
+    <body name="dyno_stand">
+      <geom name="stand_base" size="0.13 0.1 0.015" pos="0 -0.055 0.015" type="box" contype="0" conaffinity="0" rgba="0.18 0.2 0.24 1"/>
+      <geom name="stand_pillar" size="0.048 0.02 0.19" pos="0 -0.095 0.19" type="box" contype="0" conaffinity="0" rgba="0.22 0.25 0.3 1"/>
+      <geom name="stand_cradle" size="0.052 0.016" pos="0 -0.068 0.38" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.25 0.28 0.34 1"/>
+      <body name="actuator_housing" pos="0 0 0.38">
+        <geom name="ring_gear_mesh" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.22 0.26 0.34 0.35" mesh="ring_gear"/>
+        <geom name="bldc_casing_mesh" pos="0 -0.034 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.16 0.18 0.22 0.26" mesh="bldc_casing"/>
+        <geom name="copper_stator_visual" size="0.036 0.009" pos="0 -0.02 0" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.82 0.45 0.18 0.95"/>
+        <geom name="foc_pcb_visual" size="0.034 0.002" pos="0 -0.044 0" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.1 0.52 0.28 0.98"/>
+        <geom name="driver_cover_mesh" pos="0 -0.042 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.12 0.14 0.18 0.26" mesh="driver_cover"/>
+        <geom name="bearing_casing_mesh" pos="0 0.027 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.2 0.24 0.3 0.26" mesh="bearing_casing"/>
+        <geom name="output_bearing_visual" size="0.0475 0.005" pos="0 0.02 0" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.74 0.77 0.82 0.45"/>
+        <geom name="gearbox_cover_mesh" pos="0 0.035 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.18 0.2 0.25 0.26" mesh="gearbox_cover"/>
+        <body name="rotor_and_sun" pos="0 -0.002 0">
+          <inertial pos="0 -0.01 0" mass="0.18" diaginertia="0.00012 4.5e-05 0.00012"/>
+          <joint name="sun_joint" axis="0 1 0"/>
+          <geom name="sun_gear_mesh" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.95 0.36 0.22 1" mass="0" mesh="sun_gear"/>
+          <geom name="rotor_bell_visual" size="0.044 0.01" pos="0 -0.018 0" quat="0.707107 0.707107 0 0" type="cylinder" contype="0" conaffinity="0" rgba="0.88 0.28 0.18 0.45" mass="0"/>
+          <geom name="rotor_pole_0" size="0.0025 0.009 0.006" pos="0.043 -0.018 0" type="box" contype="0" conaffinity="0" rgba="0.98 0.8 0.2 1" mass="0"/>
+          <geom name="rotor_pole_1" size="0.0025 0.009 0.006" pos="0.0215 -0.018 0.0372391" quat="0.866025 0 -0.5 0" type="box" contype="0" conaffinity="0" rgba="0.98 0.8 0.2 1" mass="0"/>
+          <geom name="rotor_pole_2" size="0.0025 0.009 0.006" pos="-0.0215 -0.018 0.0372391" quat="0.5 0 -0.866025 0" type="box" contype="0" conaffinity="0" rgba="0.98 0.8 0.2 1" mass="0"/>
+          <geom name="rotor_pole_3" size="0.0025 0.009 0.006" pos="-0.043 -0.018 0" quat="0 0 -1 0" type="box" contype="0" conaffinity="0" rgba="0.98 0.8 0.2 1" mass="0"/>
+          <geom name="rotor_pole_4" size="0.0025 0.009 0.006" pos="-0.0215 -0.018 -0.0372391" quat="-0.5 0 -0.866025 0" type="box" contype="0" conaffinity="0" rgba="0.98 0.8 0.2 1" mass="0"/>
+          <geom name="rotor_pole_5" size="0.0025 0.009 0.006" pos="0.0215 -0.018 -0.0372391" quat="-0.866025 0 -0.5 0" type="box" contype="0" conaffinity="0" rgba="0.98 0.8 0.2 1" mass="0"/>
+          <geom name="magnet_holder_mesh" pos="0 -0.036 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.96 0.72 0.12 1" mass="0" mesh="magnet_holder"/>
+        </body>
+        <body name="planet_carrier_output">
+          <joint name="output_joint" armature="0.003645" damping="0.16" frictionloss="0.12" axis="0 1 0"/>
+          <geom name="carrier_bottom_mesh" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.16 0.62 0.88 0.82" mass="0.08" mesh="carrier_bottom"/>
+          <geom name="carrier_top_mesh" pos="0 0.024 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.14 0.56 0.82 0.85" mass="0.06" mesh="carrier_top"/>
+          <geom name="output_mount_mesh" pos="0 0.026 0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.12 0.5 0.76 1" mass="0.06" mesh="output_mount"/>
+          <geom name="dyno_arm_bar" size="0.15 0.008 0.016" pos="0.15 0.056 0" type="box" rgba="0.22 0.78 0.62 1" mass="0.22"/>
+          <geom name="tip_payload" size="0.036265 0.022" pos="0.3 0.056 0" quat="0.707107 0.707107 0 0" type="cylinder" rgba="0.95 0.42 0.16 1" mass="1.585"/>
+          <body name="planet_0" pos="0.013445 0.0015 0.0232874">
+            <inertial pos="0 0.0055 0" mass="0.045" diaginertia="8e-06 1.2e-05 8e-06"/>
+            <joint name="planet_joint_0" axis="0 1 0"/>
+            <geom name="planet_gear_mesh_0" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.95 0.74 0.22 1" mass="0" mesh="planet_gear"/>
+            <geom name="planet_dot_0" size="0.0028" pos="0.014 0.0115 0" contype="0" conaffinity="0" rgba="0.9 0.18 0.14 1" mass="0"/>
+          </body>
+          <body name="planet_1" pos="-0.02689 0.0015 0">
+            <inertial pos="0 0.0055 0" mass="0.045" diaginertia="8e-06 1.2e-05 8e-06"/>
+            <joint name="planet_joint_1" axis="0 1 0"/>
+            <geom name="planet_gear_mesh_1" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.95 0.74 0.22 1" mass="0" mesh="planet_gear"/>
+            <geom name="planet_dot_1" size="0.0028" pos="0.014 0.0115 0" contype="0" conaffinity="0" rgba="0.9 0.18 0.14 1" mass="0"/>
+          </body>
+          <body name="planet_2" pos="0.013445 0.0015 -0.0232874">
+            <inertial pos="0 0.0055 0" mass="0.045" diaginertia="8e-06 1.2e-05 8e-06"/>
+            <joint name="planet_joint_2" axis="0 1 0"/>
+            <geom name="planet_gear_mesh_2" quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" rgba="0.95 0.74 0.22 1" mass="0" mesh="planet_gear"/>
+            <geom name="planet_dot_2" size="0.0028" pos="0.014 0.0115 0" contype="0" conaffinity="0" rgba="0.9 0.18 0.14 1" mass="0"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint name="eq_sun_9to1" joint1="sun_joint" joint2="output_joint" polycoef="0 9 0 0 0"/>
+    <joint name="eq_planet_0" joint1="planet_joint_0" joint2="output_joint" polycoef="0 -2.28571 0 0 0"/>
+    <joint name="eq_planet_1" joint1="planet_joint_1" joint2="output_joint" polycoef="0 -2.28571 0 0 0"/>
+    <joint name="eq_planet_2" joint1="planet_joint_2" joint2="output_joint" polycoef="0 -2.28571 0 0 0"/>
+  </equality>
+
+  <actuator>
+    <general name="rs06_torque" joint="output_joint" ctrlrange="-36 36" ctrllimited="true"/>
+  </actuator>
+</mujoco>

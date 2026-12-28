@@ -1,0 +1,204 @@
+{
+  "gear_ratio": 9.0,
+  "teeth": {
+    "sun": 8,
+    "planet": 28,
+    "ring": 64,
+    "num_planets": 3
+  },
+  "concentric_ok": true,
+  "assembly_ok": true,
+  "planet_tip_clearance_mm": 2.05,
+  "sun_stress_mpa": {
+    "at_11Nm": 16.9,
+    "at_36Nm": 55.3
+  },
+  "thermal_120C_sec": {
+    "at_11Nm": 207.72608396662048,
+    "at_20Nm": 45.7,
+    "at_36Nm": 13.6
+  },
+  "reflected_rotor_inertia_kgm2": 0.00365,
+  "meshes": {
+    "sun_gear": {
+      "file": "8T_Helical_Sun_Gear.stl",
+      "qty": 1,
+      "triangles": 5792,
+      "watertight": true,
+      "extents_mm": [
+        36.35,
+        39.0,
+        36.35
+      ],
+      "volume_cm3_each": 13.22,
+      "mass_pla_g_total": 16.4,
+      "mass_metal_g_total": 103.7,
+      "Iyy_metal_kgm2": 1.9476026628818275e-05
+    },
+    "planet_gear": {
+      "file": "28T_Helical_Planet_Gear.stl",
+      "qty": 3,
+      "triangles": 11444,
+      "watertight": true,
+      "extents_mm": [
+        44.52,
+        11.0,
+        44.52
+      ],
+      "volume_cm3_each": 8.64,
+      "mass_pla_g_total": 32.1,
+      "mass_metal_g_total": 203.5,
+      "Iyy_metal_kgm2": 2.015267617233278e-05
+    },
+    "ring_gear": {
+      "file": "Gearbox(64T).stl",
+      "qty": 1,
+      "triangles": 9248,
+      "watertight": true,
+      "extents_mm": [
+        132.0,
+        17.0,
+        132.0
+      ],
+      "volume_cm3_each": 60.52,
+      "mass_pla_g_total": 75.0,
+      "mass_metal_g_total": 475.1,
+      "Iyy_metal_kgm2": 0.0013577129178128757
+    },
+    "bldc_casing": {
+      "file": "BLDC_Casing.stl",
+      "qty": 1,
+      "triangles": 7102,
+      "watertight": true,
+      "extents_mm": [
+        110.0,
+        37.0,
+        110.0
+      ],
+      "volume_cm3_each": 90.77,
+      "mass_pla_g_total": 112.5,
+      "mass_metal_g_total": 245.1,
+      "Iyy_metal_kgm2": 0.0005755409263973246
+    },
+    "bearing_casing": {
+      "file": "Output_Bearing_Casing.stl",
+      "qty": 1,
+      "triangles": 1020,
+      "watertight": true,
+      "extents_mm": [
+        132.0,
+        13.0,
+        132.0
+      ],
+      "volume_cm3_each": 43.46,
+      "mass_pla_g_total": 53.9,
+      "mass_metal_g_total": 117.3,
+      "Iyy_metal_kgm2": 0.00032107391426986376
+    },
+    "gearbox_cover": {
+      "file": "Gearbox_Cover.stl",
+      "qty": 1,
+      "triangles": 4512,
+      "watertight": true,
+      "extents_mm": [
+        132.0,
+        8.0,
+        132.0
+      ],
+      "volume_cm3_each": 41.0,
+      "mass_pla_g_total": 50.8,
+      "mass_metal_g_total": 110.7,
+      "Iyy_metal_kgm2": 0.00027468710995790646
+    },
+    "carrier_bottom": {
+      "file": "Planet_Carrier_Bottom.stl",
+      "qty": 1,
+      "triangles": 2476,
+      "watertight": true,
+      "extents_mm": [
+        80.94,
+        28.0,
+        80.97
+      ],
+      "volume_cm3_each": 39.86,
+      "mass_pla_g_total": 49.4,
+      "mass_metal_g_total": 107.6,
+      "Iyy_metal_kgm2": 9.761853438335054e-05
+    },
+    "carrier_bcover": {
+      "file": "Planet_Carrier_Bottom_Cover.stl",
+      "qty": 1,
+      "triangles": 756,
+      "watertight": true,
+      "extents_mm": [
+        81.0,
+        3.0,
+        81.0
+      ],
+      "volume_cm3_each": 9.64,
+      "mass_pla_g_total": 11.9,
+      "mass_metal_g_total": 26.0,
+      "Iyy_metal_kgm2": 2.7796444098623093e-05
+    },
+    "carrier_top": {
+      "file": "Planet_Carrier_Top.stl",
+      "qty": 1,
+      "triangles": 1824,
+      "watertight": true,
+      "extents_mm": [
+        69.79,
+        12.0,
+        69.79
+      ],
+      "volume_cm3_each": 35.06,
+      "mass_pla_g_total": 43.5,
+      "mass_metal_g_total": 94.7,
+      "Iyy_metal_kgm2": 6.237416853034538e-05
+    },
+    "magnet_holder": {
+      "file": "Magnet_Holder.stl",
+      "qty": 1,
+      "triangles": 396,
+      "watertight": true,
+      "extents_mm": [
+        24.98,
+        8.0,
+        24.99
+      ],
+      "volume_cm3_each": 3.11,
+      "mass_pla_g_total": 3.9,
+      "mass_metal_g_total": 8.4,
+      "Iyy_metal_kgm2": 7.632466234489735e-07
+    },
+    "driver_cover": {
+      "file": "ODrive_S1_Cover.stl",
+      "qty": 1,
+      "triangles": 2502,
+      "watertight": true,
+      "extents_mm": [
+        76.69,
+        28.82,
+        99.06
+      ],
+      "volume_cm3_each": 42.47,
+      "mass_pla_g_total": 52.7,
+      "mass_metal_g_total": 114.7,
+      "Iyy_metal_kgm2": 0.0001375115806219684
+    },
+    "output_mount": {
+      "file": "Wooden_Dowel_Mount.stl",
+      "qty": 1,
+      "triangles": 2594,
+      "watertight": true,
+      "extents_mm": [
+        69.79,
+        29.05,
+        69.79
+      ],
+      "volume_cm3_each": 40.29,
+      "mass_pla_g_total": 50.0,
+      "mass_metal_g_total": 108.8,
+      "Iyy_metal_kgm2": 5.880755581964225e-05
+    }
+  }
+}
